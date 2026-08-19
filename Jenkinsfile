@@ -1,5 +1,8 @@
 pipeline {
-    agent any
+    agent any 
+    tools {
+    maven 'maven'
+    }
     stages {
         stage('Checkout') {
             steps {
@@ -17,7 +20,7 @@ pipeline {
             }
             post {
                 always {
-                    junit 'target/test-reports/*.xml'
+                    junit 'target/surefire-reports/*.xml'
                 }
             }
         }
